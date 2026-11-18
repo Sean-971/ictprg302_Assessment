@@ -6,6 +6,7 @@ Purpose: Script with functions to backup job files using the command line interf
 version  |  Date    |  Who   |  Comments
 1.0      | 12/11/26 |   SH   |  Created the Program
 1.1      | 12/11/26 |   SH   |  Updated the Header and began debugging
+1.2      | 18/11/26 |   SH   |  added subject to emails
 """
 
 import shutil, os, sys, datetime, logging, smtplib
@@ -31,7 +32,7 @@ def create_backup(source_path, destination_dir):
     if not os.path.exists(source_path):
         print(f"Error: ",{source_path}," does not exist. Check email or log for more information")
         logging.error(f'FAIL: {base_name} located within the Config file but no such file exists.')
-        send_email(f'Copy attempt Failed: {base_name} located in the config file but no such file exists.')
+        send_email(f"Copy attempt Failed: {source_path} located in the config file but no such file exists.")
         return
     os.makedirs(destination_dir, exist_ok=True)
     now = datetime.now
@@ -64,7 +65,7 @@ def send_email(message):
         with smtplib.SMTP(smtp["server"], smtp["port"]) as server:
             server.starttls()
             server.login(smtp["user"], smtp["password"])
-            server.sendmail(smtp["sender"], smtp["recipient"], message)
+            server.sendmail(smtp["sender"], smtp["recipient"],'Subject: Backup program notification \n\n' + message)
             print("Email sent successfully.")
     except Exception as e:
         print(f"Error sending email: {e}")
