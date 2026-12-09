@@ -7,6 +7,7 @@ version  |  Date    |  Who   |  Comments
 1.0      | 12/11/26 |   SH   |  Created the Program
 1.1      | 12/11/26 |   SH   |  Updated the Header and began debugging
 1.2      | 18/11/26 |   SH   |  added subject to emails
+1.3      | 09/12/26 |   SH   |  relocated the log file to the config file and added timestamps to the error emails.
 """
 
 import shutil, os, sys, datetime, logging, smtplib
@@ -16,7 +17,7 @@ from backupcfg import smtp, logging
 
 def clear_log():
     """Clears the contents of the backup.log file entered like any other job into the command line interface."""
-    log_file_path = 'backup.log' # This set of code is used to tell the logging system where to find the log file, if altering the file's name make sure to update the variable to refelect the new name or else the logging system will fail.  
+    from backupcfg import log_file_path
     if os.path.exists(log_file_path):
         with open(log_file_path, 'w') as log_file:
             log_file.write('')
@@ -28,16 +29,16 @@ def clear_log():
 def create_backup(source_path, destination_dir): 
     """This code is responsible for the functionality of creating the backup using the source path and destination directory"""
     # used to ensure the source path is correct
+    now = datetime.now
+    time_zone = ZoneInfo("Australia/Melbourne")
+    timestamp = now().astimezone(time_zone).strftime("%Y%m%d-%H%M%S")
     base_name = os.path.basename(os.path.normpath(source_path))
     if not os.path.exists(source_path):
         print(f"Error: ",{source_path}," does not exist. Check email or log for more information")
         logging.error(f'FAIL: {base_name} located within the Config file but no such file exists.')
-        send_email(f"Copy attempt Failed: {source_path} located in the config file but no such file exists.")
+        send_email(f"Copy attempt Failed: {source_path} located in the config file but no such file exists. error reported at: " +timestamp)
         return
     os.makedirs(destination_dir, exist_ok=True)
-    now = datetime.now
-    time_zone = ZoneInfo("Australia/Melbourne")
-    timestamp = now().astimezone(time_zone).strftime("%Y%m%d-%H%M%S")
     
     
     # This section of the code is used to identify if the back up is file directory
@@ -61,6 +62,8 @@ def create_backup(source_path, destination_dir):
 
 def send_email(message):
     """This code is responsible for sending an email to the user if any error occurs during the backup process"""
+    from datetime import datetime
+    time = datetime.now
     try:
         with smtplib.SMTP(smtp["server"], smtp["port"]) as server:
             server.starttls()
@@ -73,6 +76,7 @@ def send_email(message):
 
 def main():
     # this code is used to check for the command line argument and check if the file is included within the config file. If it is, it will proceed to backup the file.
+    time = datetime.now
     if len(sys.argv) < 2:
         print("Error: Please provide a job name.")
         print("Usage: python script.py <job name>")
@@ -99,9 +103,12 @@ def main():
             Destination = "./backup_files"            
             create_backup(target_file, Destination)            
         else:
+            time= datetime.now 
+            time_zone = ZoneInfo("Australia/Melbourne")
+            timestamp = time().astimezone(time_zone).strftime("%Y%m%d-%H%M%S")
             print('Error: '+ target_file + ' not included within the Config File. Ensure command line has full file name. Make sure to Type the full file name including its extension (.txt, .py)')
             logging.error("FAIL: Backup failed, "+ target_file+ " not in the config file. Ensure command is written correctly and that the job is valid")
-            send_email("Backup failed, " + target_file + " not in the config file. Ensure command is written correctly and that the job is valid")
+            send_email("Backup failed, " + target_file + " not in the config file. Ensure command is written correctly and that the job is valid. Error reported at: "+ timestamp)
 
 if __name__ == "__main__":
     main()

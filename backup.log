@@ -7,3 +7,11 @@
 2026-11-13 01:55:20,154 - ERROR - FAIL: job located within the Config file but no such file exists.
 2026-11-13 01:56:14,454 - ERROR - FAIL: job located within the Config file but no such file exists.
 2026-11-18 02:06:40,343 - ERROR - FAIL: job located within the Config file but no such file exists.
+2026-11-25 00:27:04,771 - INFO - SUCCESS:  backup completed successfully.
+2026-11-25 01:26:48,782 - INFO - SUCCESS:  backup completed successfully.
+2026-11-25 01:31:20,119 - INFO - SUCCESS:  backup completed successfully.
+2026-11-25 01:31:24,987 - ERROR - FAIL: job4 located within the Config file but no such file exists.
+2026-11-25 01:31:47,518 - ERROR - FAIL: Backup failed, job9 not in the config file. Ensure command is written correctly and that the job is valid
+2026-12-08 23:37:35,397 - ERROR - FAIL: Backup failed, job12 not in the config file. Ensure command is written correctly and that the job is valid
+2026-12-08 23:38:21,536 - ERROR - FAIL: Backup failed, job12 not in the config file. Ensure command is written correctly and that the job is valid
+2026-12-08 23:41:24,974 - ERROR - FAIL: Backup failed, job12 not in the config file. Ensure command is written correctly and that the job is valid

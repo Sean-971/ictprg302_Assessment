@@ -20,6 +20,9 @@ job5 = {"sourcepath": "./job_files/job5",
         "destination": "./backup_files"}
 test_file1 = {"sourcepath": "./job_files/test_file1.txt",
                "destination": "./backup_files"}
+log_file_path = 'backup.log' # This set of code is used to tell the logging system where to find the log file, if altering the file's name make sure to update the variable to refelect the new name or else the logging system will fail.  
+
+
 # log file config
 logging.basicConfig(
     filename='backup.log', 
